@@ -1,0 +1,39 @@
+# AWS Configuration
+aws_region  = "us-east-1"
+aws_profile = "data-input-pipeline"  # Your AWS CLI profile name
+
+# App Configuration
+app_name       = "ascension-ai"
+repository_url = "https://github.com/YOUR_USERNAME/ascension-ai"  # Update with your GitHub repo
+
+# GitHub Token - NEVER commit this to version control
+# Set via environment variable instead:
+# export TF_VAR_github_token="your-github-personal-access-token"
+# github_token = "ghp_xxxxxxxxxxxxxxxxxxxx"
+
+# Branch Configuration
+branch_name = "main"
+environment = "PRODUCTION"  # Options: PRODUCTION, BETA, DEVELOPMENT
+
+# Custom Domain (optional)
+custom_domain = "ascension-ai.net"
+
+# Performance Settings
+enable_pr_preview       = true
+enable_performance_mode = true
+
+# Environment Variables for the App
+branch_environment_variables = {
+  NEXT_PUBLIC_API_URL    = ""
+  NODE_ENV              = "production"
+  NEXT_PUBLIC_SITE_NAME = "Ascension AI"
+}
+
+# Resource Tags
+tags = {
+  Project     = "Ascension AI"
+  Environment = "Production"
+  ManagedBy   = "Terraform"
+  Owner       = "data-input-pipeline"
+  CostCenter  = "AI-Services"
+}
